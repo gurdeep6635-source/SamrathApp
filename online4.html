@@ -1,0 +1,1008 @@
+<!DOCTYPE html>  
+<html lang="pa">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Mission Samarth 4.0</title>  
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>  
+:root{  
+--primary:#004aad;  
+--accent:#f59e0b;  
+--danger:#dc2626;  
+--bg:#f0f9ff;  
+--card-bg:#ffffff;
+--text-color:#000000;
+--border-color:#ddd;
+}  
+
+body.dark-mode {
+--bg: #0f172a;
+--card-bg: #1e293b;
+--text-color: #f8fafc;
+--border-color: #334155;
+}
+
+html,body{  
+margin:0;padding:0;width:100%;min-height:100vh;  
+display:flex;flex-direction:column;  
+font-family:'Segoe UI',sans-serif;
+background:var(--bg);  
+color: var(--text-color);
+transition: background 0.3s, color 0.3s;
+}  
+
+header{  
+background:var(--primary);color:white;  
+display:flex;flex-direction:column;align-items:center;  
+padding:25px 10px;border-bottom:5px solid #00c2cb;  
+text-align:center; 
+}  
+
+#logo{ height:auto; max-height: 250px; width: auto; max-width: 100%; margin-bottom:10px; border-radius: 10px; }
+
+/* --- 3D BOY CSS SETTING --- */
+#boy{
+    position: absolute;
+    bottom: calc(100% - 210px); 
+    left: 80%;
+    transform: translateX(-50%);
+    height: 480px; 
+    width: auto; 
+    max-width:100%;
+    z-index: 10;
+    pointer-events: none; 
+    filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.4)); 
+}
+
+@keyframes boyReading {
+    0% { transform: translateX(-50%) translateY(0) scale(1); }
+    50% { transform: translateX(-50%) translateY(-4px) scale(1.02); }
+    100% { transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.class-badge {
+    position: fixed; top: 20px; right: 20px;
+    background: linear-gradient(45deg, #004aad, #00c2cb);
+    color: white; padding: 10px 25px; border-radius: 30px;
+    font-weight: 900; z-index: 1000; border: 2px solid white;
+}
+
+.fact-banner {
+    background: #0f766e; color: white; text-align: center;
+    padding: 40px 10px; font-size: 15px; font-weight: bold;
+    position: relative; 
+    margin-top: 5px; 
+}
+
+.app{padding:20px; flex:1;}  
+.card{ background:var(--card-bg); padding:20px; border-radius:18px; box-shadow:0 6px 15px rgba(0,0,0,0.1); margin-bottom:20px; }  
+.subjects, .classes{ display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }  
+.subject-card, .class-card{ padding:20px 35px; border-radius:15px; cursor:pointer; color:white; font-weight:bold; font-size:20px; transition: 0.3s; text-align: center; flex: 1; min-width: 150px; max-width: 250px;}  
+.class-card{ background: linear-gradient(45deg,#1e3a8a,#2563eb); }
+.subject-card{ background: linear-gradient(45deg,#f59e0b,#ff7b00); }
+
+.back-btn{ margin-bottom:15px; background:#6b7280; color:white; padding:8px 15px; border:none; border-radius:8px; cursor:pointer; }  
+.submenu{ display:flex; gap:20px; justify-content:center; margin-top:15px; flex-wrap: wrap; }  
+.sub-btn{ background:linear-gradient(45deg,#166534,#22c55e); padding:15px 30px; border-radius:12px; color:white; cursor:pointer; font-weight:bold; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: 0.3s;}  
+.sub-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+.hidden{ display:none !important; }  
+
+table{ width:100%; border-collapse:collapse; margin-top:10px; background: var(--card-bg); }  
+th,td{ border:1px solid var(--border-color); padding:8px; text-align:center; vertical-align: middle; }  
+th{ background:var(--primary); color:white; }  
+
+.search-box { flex: 2; min-width: 200px; padding: 10px; border: 2px solid var(--primary); border-radius: 10px; background: var(--card-bg); color: var(--text-color); }
+.action-bar{ display:flex; gap:10px; margin-bottom:10px; flex-wrap:wrap; }  
+.action-bar button{ flex:1; padding:10px; border:none; border-radius:10px; color:white; cursor:pointer; font-weight:bold; min-width: 80px;}  
+
+.add{background:#059669;} .edit-btn{background:#2563eb;} .delete-mode{background:#b91c1c;} .pdf-btn{background:#e11d48;} .dash-btn{background:#0f766e;} .all-dash-btn{background:#7c3aed;}
+
+.dashboard{ display:none; margin-top:20px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }  
+.dashboard.show{ display:grid; }  
+.dashboard-card{ background:var(--card-bg); border-radius:15px; overflow:hidden; box-shadow:0 6px 15px rgba(0,0,0,0.15); border: 1px solid var(--border-color); }  
+.card-header{ padding:12px; color:white; font-weight:bold; text-align:center; }  
+.punjabi{background: #166534;} .math{background: #1e3a8a;} .english{background: #b45309;}
+.progress{background:#e5e7eb; height:10px; border-radius:5px; margin-top:5px;}  
+.progress-bar{height:10px; background:var(--primary); border-radius:5px; transition: width 0.4s;}  
+.target-badge{ margin-top:10px; padding:8px; background:var(--accent); color:white; border-radius:8px; text-align:center; font-weight:bold; }  
+
+.inline-form { background: var(--bg); padding: 15px; border: 2px dashed var(--primary); border-radius: 12px; margin-bottom: 15px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.inline-form input, .inline-form select { padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); flex: 1; min-width: 120px; }
+.inline-form button { padding: 10px 15px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; color: white; }
+
+.star-icon { color: #f59e0b; font-size: 16px; margin-left: 5px; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+
+.theme-toggle { position: fixed; bottom: 25px; right: 25px; background: var(--primary); color: white; border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; font-size: 20px; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+footer{ background:var(--primary); color:white; text-align:center; padding:15px; margin-top:auto; }  
+
+/* --- CLEAN PDF PRINT MODE STYLES --- */
+.pdf-print-mode .no-print, .pdf-print-mode button, .pdf-print-mode .action-bar, .pdf-print-mode .inline-form { display: none !important; }
+.pdf-print-mode table { border-collapse: collapse; width: 100%; }
+.pdf-print-mode th, .pdf-print-mode td { border: 1px solid #000; padding: 5px; font-size: 12px; color: black; background: white;}
+.pdf-print-mode input[type="radio"] { display: none; }
+.pdf-print-mode td:has(input[type="radio"]:checked) { background-color: #dcfce7 !important; color: #166534; font-weight: bold; }
+.pdf-print-mode td:has(input[type="radio"]:checked)::after { content: '✔ ਪ੍ਰਾਪਤ'; display: block; font-size: 10px; }
+.pdf-print-mode input[type="number"], .pdf-print-mode input[type="text"] { border: none; background: transparent; color: black; font-weight: bold; text-align: center; }
+
+/* --- REPORT CARD CSS --- */
+.report-card-wrapper { max-width: 800px; margin: auto; padding: 20px; background: white; color: black; border: 3px solid var(--primary); border-radius: 15px; position: relative; font-family: 'Segoe UI', sans-serif; }
+.rc-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--accent); padding-bottom: 15px; margin-bottom: 15px; }
+.rc-logo { max-width: 100px; border-radius: 10px; }
+.rc-title { text-align: center; flex: 1; }
+.rc-title h2 { margin: 0; color: var(--primary); font-size: 26px; }
+.rc-title h4 { margin: 5px 0 0; color: #555; }
+.rc-student-info { display: flex; gap: 20px; align-items: center; background: #f8fafc; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+.rc-photo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); }
+.rc-details { flex: 1; }
+.rc-details p { margin: 5px 0; font-size: 16px; font-weight: bold; }
+.rc-table th { background: var(--primary); color: white; padding: 10px; border: 1px solid #cbd5e1; }
+.rc-table td { padding: 10px; font-size: 15px; font-weight: bold; border: 1px solid #cbd5e1; }
+.rc-footer { margin-top: 30px; display: flex; justify-content: space-between; align-items: flex-end; padding-top: 20px; border-top: 2px dashed #cbd5e1; }
+.rc-sign-box { text-align: center; width: 150px; }
+.rc-sign-img { max-width: 100%; max-height: 50px; margin-bottom: 5px; }
+.rc-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.05; width: 60%; z-index: 0; pointer-events: none; }
+
+</style>  
+</head>  
+<body>  
+
+<div id="classBadge" class="class-badge hidden"><span id="phaseBadgeText"></span> | 🎓 <span id="classBadgeText"></span></div>
+<button id="themeToggle" class="theme-toggle no-print" onclick="toggleTheme()">🌙</button>
+
+<header>  
+    <img src="logo.png" id="logo" alt="Mission Samarth Logo" onerror="this.src='https://via.placeholder.com/120?text=Logo'">
+    <h1>ਮਿਸ਼ਨ ਸਮਰੱਥ 4.0 <span id="headerPhaseText"></span></h1>  
+    <p>ਕਰੀਏ ਕੋਸ਼ਿਸ਼ ਹੱਥੋ ਹੱਥ, ਪੜ੍ਹੀਏ ਲਿਖੀਏ ਬਣੀਏ ਸਮਰੱਥ</p>  
+</header> 
+
+<div class="fact-banner no-print" id="factBanner">
+  <img src="boy3.png" id="boy" alt="ਪੜ੍ਹਦਾ ਹੋਇਆ ਮੁੰਡਾ" />
+  <span id="factText">ਸਿੱਖਿਆ ਸਭ ਤੋਂ ਸ਼ਕਤੀਸ਼ਾਲੀ ਹਥਿਆਰ ਹੈ।</span>
+</div>
+
+<div class="app">  
+
+    <div class="card" id="phaseSelection">  
+        <h3 style="text-align:center;">ਜਾਂਚ ਦਾ ਪੜਾਅ ਚੁਣੋ (Select Phase)</h3>  
+        <div class="classes">  
+            <div class="class-card" style="background: linear-gradient(45deg,#059669,#10b981);" onclick="selectPhase('baseline')">ਆਰੰਭਿਕ ਜਾਂਚ<br><small>(Baseline)</small></div>  
+            <div class="class-card" style="background: linear-gradient(45deg,#2563eb,#3b82f6);" onclick="selectPhase('midline')">ਮੱਧ ਵਰਤੀ ਜਾਂਚ<br><small>(Midline)</small></div>  
+            <div class="class-card" style="background: linear-gradient(45deg,#e11d48,#f43f5e);" onclick="selectPhase('endline')">ਅੰਤਿਮ ਜਾਂਚ<br><small>(Endline)</small></div>  
+        </div>  
+    </div>
+
+    <div class="card hidden" id="classSelection">  
+        <button class="back-btn no-print" onclick="goBackToPhase()">⬅ ਪੜਾਅ ਬਦਲੋ</button>  
+        
+        <div style="float: right; text-align: right;" class="no-print">
+            <input type="file" id="sigUploadInput" accept="image/*" class="hidden" onchange="saveSignature(event)">
+            <button class="sub-btn" style="background:#475569; padding: 10px; font-size:12px;" onclick="document.getElementById('sigUploadInput').click()">✍ ਮੁੱਖ ਅਧਿਆਪਕ ਦਸਤਖਤ ਅਪਲੋਡ</button>
+            <div id="sigPreviewContainer" style="margin-top:5px; font-size:12px; color:green; font-weight:bold;"></div>
+        </div>
+        <div style="clear:both;"></div>
+
+        <h3 style="text-align:center;">ਜਮਾਤ ਚੁਣੋ</h3>  
+        <div class="classes">  
+            <div class="class-card" onclick="selectClass('3')">ਤੀਜੀ ਜਮਾਤ</div>  
+            <div class="class-card" onclick="selectClass('4')">ਚੌਥੀ ਜਮਾਤ</div>  
+            <div class="class-card" onclick="selectClass('5')">ਪੰਜਵੀਂ ਜਮਾਤ</div>  
+        </div>  
+        <br><br>
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;" class="no-print">
+            <button class="sub-btn" onclick="showOverallReport()" style="background: #0f766e;">📊 Overall Target</button>
+            <button class="sub-btn" onclick="showGroupingReport()" style="background: #8b5cf6;">👥 Grouping Report</button>
+            <button class="sub-btn" onclick="showStarPerformers()" style="background: #f59e0b; color: black;">🌟 ਸਟਾਰ ਵਿਦਿਆਰਥੀ</button>
+            <button class="sub-btn" onclick="showComparativeReport()" style="background: #0284c7;">📈 ਤੁਲਨਾਤਮਕ ਜਾਂਚ (Compare)</button>
+            <button class="sub-btn" onclick="showBiMonthlyMenu()" style="background: #be123c;">📝 Bi-Monthly Report Card</button>
+        </div> 
+    </div> 
+
+    <div class="card hidden" id="attendanceSection">
+        <button class="back-btn no-print" onclick="hideAttendance()">⬅ Back</button>
+        <h3 style="text-align:center; border-bottom: 2px solid var(--primary); padding-bottom: 10px;">📅 ਹਾਜ਼ਰੀ ਰਜਿਸਟਰ - <span id="attPhaseSpan"></span> | ਜਮਾਤ <span id="attClassSpan"></span></h3>
+        <div style="display:flex; gap:10px; align-items:center; justify-content:center; margin-bottom:15px;" class="no-print">
+            <label style="font-weight:bold;">ਮਿਤੀ ਚੁਣੋ:</label>
+            <input type="date" id="attDate" onchange="renderAttendance()" style="padding:8px; border-radius:5px; border:2px solid var(--primary);">
+            <button class="sub-btn" style="background:#16a34a; padding: 10px 20px;" onclick="saveAttendanceManual()">💾 ਹਾਜ਼ਰੀ ਸੇਵ ਕਰੋ</button>
+        </div>
+        <div id="attendanceContent" style="overflow-x:auto;"></div>
+        <br>
+        <button class="pdf-btn no-print" onclick="generateCleanPDF('attendanceSection', 'Attendance')" style="width: 100%; padding: 12px; font-size: 16px;">Download Attendance PDF</button>
+    </div>
+
+    <div class="card hidden" id="comparativeSection">
+        <button class="back-btn no-print" onclick="hideComparative()">⬅ Back</button>
+        <h3 style="text-align:center; border-bottom: 2px solid #0284c7; padding-bottom: 10px; color: #0284c7;">📈 ਤੁਲਨਾਤਮਕ ਜਾਂਚ (Comparative Analysis)</h3>
+        
+        <div class="no-print" style="display:flex; justify-content:center; gap:15px; margin-bottom:20px;">
+            <select id="compClassSelect" onchange="renderComparative()" style="padding:10px; border-radius:5px; border:2px solid #0284c7;">
+                <option value="3">ਤੀਜੀ ਜਮਾਤ</option>
+                <option value="4">ਚੌਥੀ ਜਮਾਤ</option>
+                <option value="5">ਪੰਜਵੀਂ ਜਮਾਤ</option>
+            </select>
+            <select id="compSubjectSelect" onchange="renderComparative()" style="padding:10px; border-radius:5px; border:2px solid #0284c7;">
+                <option value="PunjabiReading">ਪੰਜਾਬੀ (ਪੜ੍ਹਨਾ)</option>
+                <option value="Math">ਗਣਿਤ</option>
+                <option value="English">ਅੰਗਰੇਜ਼ੀ</option>
+            </select>
+        </div>
+        <div id="comparativeContent" style="overflow-x:auto;"></div>
+        <br>
+        <button class="pdf-btn no-print" style="background:#0284c7;" onclick="generateCleanPDF('comparativeSection', 'Comparative_Report')" style="width: 100%;">Download Comparative PDF</button>
+    </div>
+
+    <div class="card hidden" id="biMonthlySection">
+        <button class="back-btn no-print" onclick="hideBiMonthly()">⬅ Back</button>
+        <h3 style="text-align:center; border-bottom: 2px solid #be123c; padding-bottom: 10px; color: #be123c;">📝 Bi-Monthly Progress Report Card</h3>
+        
+        <div class="no-print" style="display:flex; justify-content:center; gap:15px; margin-bottom:20px;">
+            <select id="bmClassSelect" onchange="loadBmStudents()" style="padding:10px; border-radius:5px; border:2px solid #be123c;">
+                <option value="">ਜਮਾਤ ਚੁਣੋ...</option>
+                <option value="3">ਤੀਜੀ ਜਮਾਤ</option>
+                <option value="4">ਚੌਥੀ ਜਮਾਤ</option>
+                <option value="5">ਪੰਜਵੀਂ ਜਮਾਤ</option>
+            </select>
+            <select id="bmStudentSelect" onchange="renderBiMonthlyCard()" style="padding:10px; border-radius:5px; border:2px solid #be123c;">
+                <option value="">ਵਿਦਿਆਰਥੀ ਚੁਣੋ...</option>
+            </select>
+        </div>
+
+        <div id="biMonthlyCardContent"></div>
+    </div>
+
+    <div class="card hidden" id="overallReport">
+        <button class="back-btn no-print" onclick="hideOverallReport()">⬅ Back</button>
+        <h3 style="text-align:center;">📊 Overall Target Achieved Report</h3>
+        <div id="reportContent" style="overflow-x:auto;"></div><br>
+        <button class="pdf-btn no-print" onclick="generateCleanPDF('overallReport', 'Overall_Report')">Download Report PDF</button>
+    </div>
+
+    <div class="card hidden" id="groupingReport">
+        <button class="back-btn no-print" onclick="hideGroupingReport()">⬅ Back</button>
+        <h3 style="text-align:center;">👥 Students Grouping Report</h3>
+        <div id="groupingContent" style="overflow-x:auto;"></div><br>
+        <button class="pdf-btn no-print" onclick="generateCleanPDF('groupingReport', 'Grouping_Report')">Download Grouping PDF</button>
+    </div>
+
+    <div class="card hidden" id="starPerformersSection">
+        <button class="back-btn no-print" onclick="hideStarPerformers()">⬅ Back</button>
+        <h3 style="text-align:center;">🌟 ਸਟਾਰ ਵਿਦਿਆਰਥੀ</h3>
+        <div id="starPerformersContent" style="overflow-x:auto;"></div><br>
+        <button class="pdf-btn no-print" onclick="generateCleanPDF('starPerformersSection', 'Star_Performers')">Download Star PDF</button>
+    </div>
+
+    <div class="card hidden" id="subjectSection">  
+        <button class="back-btn no-print" onclick="goBackToClass()">⬅ ਜਮਾਤ ਬਦਲੋ</button>  
+        <button class="sub-btn" onclick="showAttendance()" style="float:right; padding: 8px 15px; font-size:14px; background:#eab308;">📅 ਹਾਜ਼ਰੀ ਲਗਾਓ</button>
+        <div style="clear:both;"></div>
+        <div class="subjects" style="margin-top:10px;">  
+            <div class="subject-card" onclick="selectSubject('Punjabi')">ਪੰਜਾਬੀ</div>  
+            <div class="subject-card" onclick="selectSubject('Math')">ਗਣਿਤ</div>  
+            <div class="subject-card" onclick="selectSubject('English')">ਅੰਗਰੇਜ਼ੀ</div>  
+        </div>  
+        <div id="punjabiSubmenu" class="submenu hidden">  
+            <div class="sub-btn" onclick="openPunjabi('Reading')">📖 ਪੜ੍ਹਨਾ</div>  
+            <div class="sub-btn" onclick="openPunjabi('Writing')">✍ ਲਿਖਣਾ</div>  
+        </div>  
+    </div>  
+
+    <div id="mainPanel" class="card hidden">  
+        <button class="back-btn no-print" onclick="goBackToSubject()">⬅ ਵਿਸ਼ਾ ਬਦਲੋ</button>
+        <h3 id="subjectTitle"></h3>  
+        
+        <div class="action-bar no-print">  
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 ਵਿਦਿਆਰਥੀ ਦੀ ਖੋਜ ਕਰੋ..." onkeyup="filterStudents()">
+            <button class="add" onclick="toggleAddStudentForm()">Add Student</button>  
+            <button class="edit-btn" onclick="editStudent()">Edit</button> 
+            <button class="delete-mode" onclick="toggleDeleteMode()">Del Mode</button>  
+            <button class="dash-btn" onclick="toggleDashboard('SINGLE')">Dashboard</button>
+            <button class="all-dash-btn" onclick="toggleDashboard('ALL')">All Dash</button>
+            <button class="pdf-btn" onclick="generateCleanPDF('mainPanel', 'Subject_Report')">PDF / Print</button>
+            <button class="confirm-delete hidden" id="confirmDeleteBtn" onclick="deleteSelected()" style="background:red; width:100%;">Confirm Delete</button>  
+        </div>  
+
+        <div id="addStudentInlineForm" class="inline-form hidden no-print">
+            <h4 style="width:100%; margin:0 0 10px 0; color:var(--primary);">➕ ਨਵਾਂ ਵਿਦਿਆਰਥੀ ਸ਼ਾਮਲ ਕਰੋ</h4>
+            <input type="text" id="newStdId" placeholder="ਵਿਦਿਆਰਥੀ ID">
+            <input type="text" id="newStdName" placeholder="ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ">
+            <select id="newStdGender">
+                <option value="ਮੁੰਡਾ">👦🏻 ਮੁੰਡਾ (Boy)</option>
+                <option value="ਕੁੜੀ">👧🏻 ਕੁੜੀ (Girl)</option>
+            </select>
+            <input type="file" id="newStdPhoto" accept="image/*" style="padding:5px;">
+            <button style="background:#16a34a;" onclick="saveInlineStudent()">✔ ਸੇਵ ਕਰੋ</button>
+            <button style="background:#6b7280;" onclick="toggleAddStudentForm()">✖ ਰੱਦ ਕਰੋ</button>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table id="studentTable"></table>  
+        </div>
+        <div id="dashboard" class="dashboard no-print"></div>  
+    </div>  
+</div>  
+
+<footer>Created by Gurdeep Mehra © 2026</footer> 
+
+<script>  
+//--- DATA & STATE ---
+let selectedPhase = "";
+let selectedClass = "";  
+let selectedSubject = "";  
+let deleteMode = false;  
+let selectedRows = new Set();  
+let tempPhotoBase64 = "";
+
+let allData = JSON.parse(localStorage.getItem("missionDataV4")) || { 
+    baseline: { "3": [], "4": [], "5": [] },
+    midline: { "3": [], "4": [], "5": [] },
+    endline: { "3": [], "4": [], "5": [] }
+};  
+
+function saveData() {
+    localStorage.setItem("missionDataV4", JSON.stringify(allData));
+}
+
+// Check Signature on load
+window.onload = function() {
+    let sig = localStorage.getItem('headSignature');
+    if(sig) document.getElementById('sigPreviewContainer').innerText = "✔ ਦਸਤਖਤ ਅਪਲੋਡ ਹਨ";
+};
+
+// Head Teacher Signature Upload
+function saveSignature(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            localStorage.setItem('headSignature', e.target.result);
+            document.getElementById('sigPreviewContainer').innerText = "✔ ਦਸਤਖਤ ਸਫਲਤਾਪੂਰਵਕ ਅਪਲੋਡ ਹੋ ਗਏ!";
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+// Student Photo Upload
+document.getElementById('newStdPhoto').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) { tempPhotoBase64 = event.target.result; };
+        reader.readAsDataURL(file);
+    }
+});
+
+function getPhaseName(p) {
+    if(p === 'baseline') return "ਆਰੰਭਿਕ ਜਾਂਚ";
+    if(p === 'midline') return "ਮੱਧ ਵਰਤੀ ਜਾਂਚ";
+    if(p === 'endline') return "ਅੰਤਿਮ ਜਾਂਚ";
+    return "";
+}
+
+function selectPhase(phase) {
+    selectedPhase = phase;
+    document.getElementById('phaseSelection').classList.add('hidden');
+    document.getElementById('classSelection').classList.remove('hidden');
+    document.getElementById('headerPhaseText').innerText = "- " + getPhaseName(phase);
+    document.getElementById('phaseBadgeText').innerText = getPhaseName(phase);
+}
+
+function goBackToPhase() {
+    document.getElementById('classSelection').classList.add('hidden');
+    document.getElementById('phaseSelection').classList.remove('hidden');
+    document.getElementById('headerPhaseText').innerText = "";
+}
+
+function getSubjectsDef(cls) {
+    let def = {
+        PunjabiReading: ["ਆਰੰਭਕ", "ਅੱਖਰ", "ਸ਼ਬਦ", "ਪੈਰਾ", "ਕਹਾਣੀ", "ਸਮਝ ਆਧਾਰਿਤ ਕਹਾਣੀ ਪੜਨਾ", "ਸਮਝ ਅਧਾਰਿਤ ਕਹਾਣੀ (ਸੰਖਿਆ)"],
+        PunjabiWriting: ["ਆਰੰਭਕ", "ਅੱਖਰ ਲਿਖਣਾ", "ਸ਼ਬਦ ਲਿਖਣਾ", "ਵਾਕ ਲਿਖਣਾ"],
+        Math: ["ਆਰੰਭਕ", "ਅੰਕ", "ਸੰਖਿਆ", "ਘਟਾਓ", "ਭਾਗ", "ਮਿਕਸ ਸ਼ਾਬਦਿਕ ਸਵਾਲ"],
+        English: ["ਆਰੰਭਕ", "ਵੱਡੇ ਅੱਖਰ", "ਛੋਟੇ ਅੱਖਰ", "ਸ਼ਬਦ", "ਪੈਰਾ", "ਕਹਾਣੀ", "ਸਮਝ ਅਧਾਰਤ ਕਹਾਣੀ (ਸੰਖਿਆ)"]
+    };
+    
+    if (cls === '3') {
+        def.Math = ["ਆਰੰਭਕ", "ਅੰਕ", "ਸੰਖਿਆ", "ਘਟਾਓ", "ਬੇਸਿਕ ਸ਼ਾਬਦਿਕ ਸਵਾਲ"];
+    }
+    if (cls === '5') {
+        def.PunjabiReading = ["ਆਰੰਭਕ", "ਅੱਖਰ", "ਸ਼ਬਦ", "ਪੈਰਾ", "ਕਹਾਣੀ", "ਸਮਝ ਅਧਾਰਿਤ ਕਹਾਣੀ (ਪੈੱਨ ਪੇਪਰ)"];
+        def.Math = ["ਆਰੰਭਕ", "ਅੰਕ", "ਸੰਖਿਆ", "ਘਟਾਓ", "ਭਾਗ", "ਮਿਕਸ ਸ਼ਾਬਦਿਕ ਸਵਾਲ", "ਭਿੰਨਾ (ਪੈੱਨ ਪੇਪਰ)"];
+    }
+    return def;
+}
+
+// --- HELPER: CHECK TARGET ---
+function isTargetAchieved(cls, s, subjectKey) {
+    let def = getSubjectsDef(cls);
+    let levels = def[subjectKey];
+    let sLevel = s[subjectKey];
+    
+    if (subjectKey === "Math" && cls === '5') {
+        let m1 = (s.MathNum !== null && s.MathNum !== undefined) ? s.MathNum : 0;
+        let m2 = (s.MathNum2 !== null && s.MathNum2 !== undefined) ? s.MathNum2 : 0;
+        if (m1 >= 4 && m2 >= 4) return true;
+        return false;
+    }
+    
+    if (sLevel === null || sLevel === undefined) return false;
+    let isLast = (sLevel >= levels.length - 1);
+
+    if (subjectKey === "PunjabiReading" && isLast) {
+        if (cls === '5' && s.PunjabiNum >= 4) return true;
+        if (cls !== '5' && s.PunjabiNum == 3) return true;
+    }
+    if (subjectKey === "English" && isLast) {
+        if (s.EnglishNum == 2 || s.EnglishNum == 3) return true;
+    }
+    if (subjectKey === "Math") {
+        if (cls === '3' && isLast && s.MathNum >= 2) return true;
+        if (cls === '4' && isLast && s.MathNum >= 3) return true;
+    }
+    if (subjectKey === "PunjabiWriting" && isLast) return true;
+
+    return false;
+}
+
+// --- DASHBOARD LOGIC ---
+function toggleDashboard(mode) {
+    const dash = document.getElementById('dashboard');
+    if (dash.classList.contains('show') && dash.dataset.mode === mode) { dash.classList.remove('show'); dash.dataset.mode = ""; return; }
+    dash.classList.add('show'); dash.dataset.mode = mode;
+    let students = allData[selectedPhase][selectedClass]; let html = "";
+    const currentSubjectsDef = getSubjectsDef(selectedClass);
+    const subsToProcess = mode === 'ALL' ? Object.keys(currentSubjectsDef) : [selectedSubject];
+    
+    subsToProcess.forEach(subKey => {
+        let levels = currentSubjectsDef[subKey]; let counts = new Array(levels.length).fill(0); let target = 0;
+        students.forEach(s => {
+            if(s[subKey] !== null) {
+                if(s[subKey] < levels.length) counts[s[subKey]]++; else if(s[subKey] >= levels.length) counts[levels.length - 1]++;
+            }
+            if(isTargetAchieved(selectedClass, s, subKey)) target++;
+        });
+        let headerClass = subKey.includes("Punjabi") ? "punjabi" : (subKey === "Math" ? "math" : "english");
+        html += `<div class="dashboard-card"><div class="card-header ${headerClass}">${subKey}</div><div style="padding:15px">`;
+        levels.forEach((l, i) => {
+            let pct = students.length ? (counts[i] / students.length * 100).toFixed(0) : 0;
+            html += `<div style="font-size:13px">${l}: ${counts[i]}<div class="progress"><div class="progress-bar" style="width:${pct}%"></div></div></div>`;
+        });
+        html += `<div class="target-badge">🎯 Target Achieved: ${target}</div></div></div>`;
+    });
+    dash.innerHTML = html;
+}
+
+// --- CLEAN PDF GENERATION LOGIC (For Tables/Reports) ---
+function generateCleanPDF(elementId, fileNamePrefix) {
+    const element = document.getElementById(elementId);
+    element.classList.add('pdf-print-mode');
+    document.body.style.background = "white"; 
+    
+    const opt = {
+        margin:       0.2,
+        filename:     `${fileNamePrefix}_${selectedClass || 'ALL'}_${selectedPhase || 'ALL'}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+    };
+
+    html2pdf().set(opt).from(element).save().then(() => {
+        element.classList.remove('pdf-print-mode');
+        document.body.style.background = ""; 
+    });
+}
+
+// --- DEDICATED REPORT CARD PDF GENERATION ---
+function downloadReportCard(studentName) {
+    const element = document.getElementById('reportCardPrintArea');
+    element.style.background = "white"; 
+    
+    const opt = {
+        margin:       0.3,
+        filename:     `Report_Card_${studentName}.pdf`,
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2, useCORS: true },
+        jsPDF:        { unit: 'in', format: 'a4', orientation: 'portrait' }
+    };
+
+    html2pdf().set(opt).from(element).save().then(() => {
+        element.style.background = ""; 
+    });
+}
+
+function selectClass(cls) {
+    selectedClass = cls;
+    document.getElementById('classSelection').classList.add('hidden');
+    document.getElementById('subjectSection').classList.remove('hidden');
+    document.getElementById('classBadgeText').innerText = cls;
+    document.getElementById('classBadge').classList.remove('hidden');
+}
+
+function goBackToClass() {
+    document.getElementById('subjectSection').classList.add('hidden');
+    document.getElementById('classSelection').classList.remove('hidden');
+    document.getElementById('mainPanel').classList.add('hidden');
+    document.getElementById('classBadge').classList.add('hidden');
+}
+
+function goBackToSubject() {
+    document.getElementById('mainPanel').classList.add('hidden');
+    document.getElementById('subjectSection').classList.remove('hidden');
+}
+
+function selectSubject(sub) { 
+    document.getElementById('punjabiSubmenu').classList.add("hidden");  
+    if(sub === "Punjabi") {
+        document.getElementById('punjabiSubmenu').classList.remove("hidden");
+        return;
+    }
+    selectedSubject = sub; openPanel(sub); 
+}
+
+function openPunjabi(type) {
+    selectedSubject = "Punjabi" + type;
+    openPanel("ਪੰਜਾਬੀ " + (type === 'Reading' ? 'ਪੜ੍ਹਨਾ' : 'ਲਿਖਣਾ'));
+}
+
+function openPanel(title) {
+    document.getElementById('subjectSection').classList.add('hidden');
+    document.getElementById('mainPanel').classList.remove('hidden');
+    document.getElementById('subjectTitle').innerText = title + " (" + getPhaseName(selectedPhase) + ")";
+    document.getElementById('dashboard').classList.remove('show');
+    renderTable();
+}
+
+// --- ATTENDANCE LOGIC ---
+function showAttendance() {
+    document.getElementById('subjectSection').classList.add('hidden');
+    document.getElementById('attendanceSection').classList.remove('hidden');
+    document.getElementById('attClassSpan').innerText = selectedClass;
+    document.getElementById('attPhaseSpan').innerText = getPhaseName(selectedPhase);
+    document.getElementById('attDate').valueAsDate = new Date();
+    renderAttendance();
+}
+function hideAttendance() {
+    document.getElementById('attendanceSection').classList.add('hidden');
+    document.getElementById('subjectSection').classList.remove('hidden');
+}
+function saveAttendanceManual() {
+    saveData();
+    alert("ਹਾਜ਼ਰੀ ਸਫਲਤਾਪੂਰਵਕ ਸੁਰੱਖਿਅਤ (Save) ਹੋ ਗਈ ਹੈ!");
+}
+function renderAttendance() {
+    let date = document.getElementById('attDate').value;
+    let students = allData[selectedPhase][selectedClass] || [];
+    let html = `<table><tr><th>ਰੋਲ ਨੰ.</th><th class="no-print">ਫੋਟੋ</th><th>ਨਾਮ</th><th>ਹਾਜ਼ਰੀ (Status)</th></tr>`;
+    if(students.length === 0) html += `<tr><td colspan="4" style="color:red;">ਕੋਈ ਵਿਦਿਆਰਥੀ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।</td></tr>`;
+    else {
+        students.forEach((s, i) => {
+            let status = (s.attendance && s.attendance[date]) ? s.attendance[date] : 'P';
+            let photoSrc = s.photo || 'https://via.placeholder.com/40';
+            html += `<tr>
+                <td>${s.roll}</td>
+                <td class="no-print"><img src="${photoSrc}" width="40" height="40" style="border-radius:50%; object-fit:cover;"></td>
+                <td style="font-weight:bold;">${s.name}</td>
+                <td style="text-align:left; padding-left:15px;">
+                    <label style="margin-right:10px; color:green;"><input type="radio" name="att_${i}" value="P" ${status==='P'?'checked':''} onchange="markAtt(${i}, '${date}', 'P')"> ਹਾਜ਼ਰ (P)</label>
+                    <label style="margin-right:10px; color:red;"><input type="radio" name="att_${i}" value="A" ${status==='A'?'checked':''} onchange="markAtt(${i}, '${date}', 'A')"> ਗੈਰ-ਹਾਜ਼ਰ (A)</label>
+                    <label style="color:orange;"><input type="radio" name="att_${i}" value="L" ${status==='L'?'checked':''} onchange="markAtt(${i}, '${date}', 'L')"> ਛੁੱਟੀ (L)</label>
+                </td>
+            </tr>`;
+        });
+    }
+    html += `</table>`;
+    document.getElementById('attendanceContent').innerHTML = html;
+}
+function markAtt(idx, date, status) {
+    let s = allData[selectedPhase][selectedClass][idx];
+    if(!s.attendance) s.attendance = {};
+    s.attendance[date] = status;
+    saveData();
+}
+
+// --- TABLE LOGIC ---
+function renderTable() {
+    const students = allData[selectedPhase][selectedClass];
+    const levels = getSubjectsDef(selectedClass)[selectedSubject];
+    let html = `<tr><th>ਰੋਲ ਨੰ.</th><th>ID</th><th class="no-print">ਫੋਟੋ</th><th>ਨਾਮ</th>`;
+    levels.forEach(l => html += `<th>${l}</th>`);
+    html += `</tr>`;
+
+    students.forEach((s, idx) => {
+        let isSelected = selectedRows.has(idx) ? "selected" : "";
+        let bgStyle = selectedRows.has(idx) ? 'style="background: #fee2e2;"' : '';
+        let targetStar = isTargetAchieved(selectedClass, s, selectedSubject) ? `<span class="star-icon" title="ਟੀਚਾ ਪ੍ਰਾਪਤ">⭐</span>` : "";
+        let icon = (s.gender === "ਕੁੜੀ" || s.gender === "Girl") ? "👧🏻" : "👦🏻";
+        let photoSrc = s.photo || 'https://via.placeholder.com/40';
+
+        html += `<tr class="${isSelected}" ${bgStyle} onclick="handleRowClick(${idx})">
+            <td>${s.roll}</td>
+            <td>${s.id}</td>
+            <td class="no-print"><img src="${photoSrc}" width="35" height="35" style="border-radius:50%; object-fit:cover;"></td>
+            <td style="font-weight:bold;">${s.name} ${icon} ${targetStar}</td>`;
+        
+        levels.forEach((l, lvlIdx) => {
+            let isChecked = s[selectedSubject] === lvlIdx ? "checked" : "";
+            let isLast = (lvlIdx === levels.length - 1);
+            
+            if (selectedClass === '5' && selectedSubject === "Math" && (lvlIdx === levels.length - 1 || lvlIdx === levels.length - 2)) {
+                let numKey = (lvlIdx === levels.length - 2) ? "MathNum" : "MathNum2";
+                let numVal = (s[numKey] !== null && s[numKey] !== undefined) ? s[numKey] : "";
+                html += `<td>
+                    <input type="number" style="width:40px" min="0" max="6" value="${numVal}" onchange="updateScore(${idx}, '${numKey}', this.value)">
+                </td>`;
+            } else {
+                let hasNumber = false;
+                if ((selectedSubject === "PunjabiReading" || selectedSubject === "English") && isLast) {
+                    hasNumber = true;
+                } else if (selectedSubject === "Math") {
+                    if ((selectedClass === '3' || selectedClass === '4') && isLast) {
+                        hasNumber = true;
+                    }
+                }
+
+                if(hasNumber) {
+                    let numKey = selectedSubject === "English" ? "EnglishNum" : (selectedSubject === "Math" ? "MathNum" : "PunjabiNum");
+                    let numVal = s[numKey] || "";
+                    let disabled = s[selectedSubject] === lvlIdx ? "" : "disabled";
+                    
+                    let maxScore = 5; 
+                    if (selectedClass === '3' && selectedSubject === "Math") maxScore = 3;
+
+                    html += `<td>
+                        <input type="radio" name="r_${idx}" ${isChecked} onchange="updateLevel(${idx}, ${lvlIdx})">
+                        <input type="number" style="width:40px" min="0" max="${maxScore}" value="${numVal}" ${disabled} onchange="updateScore(${idx}, '${numKey}', this.value)">
+                    </td>`;
+                } else {
+                    html += `<td><input type="radio" name="r_${idx}" ${isChecked} onchange="updateLevel(${idx}, ${lvlIdx})"></td>`;
+                }
+            }
+        });
+        html += `</tr>`;
+    });
+    document.getElementById('studentTable').innerHTML = html;
+}
+function updateLevel(idx, lvl) {
+    allData[selectedPhase][selectedClass][idx][selectedSubject] = lvl;
+    saveData();
+    renderTable();
+}
+
+function updateScore(idx, key, val) {
+    let numericVal = val === "" ? null : parseInt(val);
+    allData[selectedPhase][selectedClass][idx][key] = numericVal;
+    saveData();
+    renderTable(); 
+}
+
+function handleRowClick(idx) {
+    if(!deleteMode) return;
+    if(selectedRows.has(idx)) {
+        selectedRows.delete(idx);
+    } else {
+        selectedRows.add(idx);
+    }
+    renderTable();
+}
+
+// --- CRUD ---
+function toggleAddStudentForm() {
+    document.getElementById('addStudentInlineForm').classList.toggle('hidden');
+    document.getElementById('newStdId').value = ""; document.getElementById('newStdName').value = ""; tempPhotoBase64 = "";
+}
+
+function saveInlineStudent() {
+    let id = document.getElementById('newStdId').value.trim();
+    let name = document.getElementById('newStdName').value.trim();
+    let gender = document.getElementById('newStdGender').value;
+    
+    if(!id || !name) return alert("ਕਿਰਪਾ ਕਰਕੇ ID ਅਤੇ ਨਾਮ ਭਰੋ।");
+    const newStudent = { 
+        roll: allData[selectedPhase][selectedClass].length + 1, 
+        id: id, name: name, gender: gender,
+        photo: tempPhotoBase64, PunjabiReading: null, PunjabiWriting: null, Math: null, English: null,
+        PunjabiNum: null, EnglishNum: null, MathNum: null, MathNum2: null,
+        attendance: {}
+    };
+    allData[selectedPhase][selectedClass].push(newStudent);
+    saveData(); toggleAddStudentForm(); renderTable();
+}
+
+function toggleDeleteMode() {
+    deleteMode = !deleteMode;
+    selectedRows.clear();
+    document.getElementById('confirmDeleteBtn').classList.toggle('hidden', !deleteMode);
+    alert(deleteMode ? "Delete Mode Active. Click rows to select." : "Delete Mode Deactivated.");
+    renderTable();
+}
+
+function deleteSelected() {
+    allData[selectedPhase][selectedClass] = allData[selectedPhase][selectedClass].filter((_, i) => !selectedRows.has(i));
+    allData[selectedPhase][selectedClass].forEach((s, i) => s.roll = i + 1);
+    selectedRows.clear();
+    toggleDeleteMode();
+    saveData();
+    renderTable();
+}
+
+function editStudent() {
+    let roll = prompt("Enter Roll No to edit:");
+    let student = allData[selectedPhase][selectedClass].find(s => s.roll == roll);
+    if(student) {
+        let newName = prompt("New Name:", student.name);
+        if(newName) student.name = newName;
+        saveData();
+        renderTable();
+    }
+}
+
+// --- REPORTS ---
+function showOverallReport() { 
+    document.getElementById('classSelection').classList.add('hidden'); document.getElementById('overallReport').classList.remove('hidden');
+    let html = `<h4 style="text-align:center;">ਪੜਾਅ: ${getPhaseName(selectedPhase)}</h4><table><tr><th>Class</th><th>ਪੰਜਾਬੀ (ਪੜ੍ਹਨਾ)</th><th>ਪੰਜਾਬੀ (ਲਿਖਣਾ)</th><th>ਗਣਿਤ</th><th>ਅੰਗਰੇਜ਼ੀ</th></tr>`;
+    ['3', '4', '5'].forEach(cls => {
+        let students = allData[selectedPhase][cls] || []; let total = students.length; let targets = { PunjabiReading: 0, PunjabiWriting: 0, Math: 0, English: 0 };
+        students.forEach(s => {
+            if(isTargetAchieved(cls, s, 'PunjabiReading')) targets.PunjabiReading++;
+            if(isTargetAchieved(cls, s, 'PunjabiWriting')) targets.PunjabiWriting++;
+            if(isTargetAchieved(cls, s, 'Math')) targets.Math++;
+            if(isTargetAchieved(cls, s, 'English')) targets.English++;
+        });
+        let pR = total ? ((targets.PunjabiReading / total) * 100).toFixed(1) + '%' : '0%';
+        let pW = total ? ((targets.PunjabiWriting / total) * 100).toFixed(1) + '%' : '0%';
+        let m = total ? ((targets.Math / total) * 100).toFixed(1) + '%' : '0%';
+        let e = total ? ((targets.English / total) * 100).toFixed(1) + '%' : '0%';
+        html += `<tr><td style="font-weight:bold; font-size:16px;">ਜਮਾਤ ${cls}</td><td><strong>${pR}</strong><br><small>(${targets.PunjabiReading}/${total})</small></td><td><strong>${pW}</strong><br><small>(${targets.PunjabiWriting}/${total})</small></td><td><strong>${m}</strong><br><small>(${targets.Math}/${total})</small></td><td><strong>${e}</strong><br><small>(${targets.English}/${total})</small></td></tr>`;
+    });
+    html += `</table>`; document.getElementById('reportContent').innerHTML = html;
+}
+function hideOverallReport() { document.getElementById('overallReport').classList.add('hidden'); document.getElementById('classSelection').classList.remove('hidden'); }
+
+function getStudentLevel(cls, subject, val) { 
+    if (val === null || val === undefined || val === "") return 0; 
+    if (subject === "PunjabiReading") { if (val <= 2) return 1; if (val <= 4) return 2; return 3; }
+    if (subject === "Math") { if (val <= 2) return 1; if (cls === '3') { if (val === 3) return 2; if (val >= 4) return 3; } else { if (val <= 4) return 2; return 3; } }
+    if (subject === "English") { if (val <= 3) return 1; return 2; }
+    return 0;
+}
+function showGroupingReport() { 
+    document.getElementById('classSelection').classList.add('hidden'); 
+    document.getElementById('groupingReport').classList.remove('hidden');
+    renderFilteredGrouping();
+}
+function renderFilteredGrouping() {
+    let html = `<h4 style="text-align:center;">ਪੜਾਅ: ${getPhaseName(selectedPhase)}</h4>`;
+    ['3', '4', '5'].forEach(cls => {
+        let students = allData[selectedPhase][cls] || []; 
+        let pLevels = {1: [], 2: [], 3: []}; 
+        let mLevels = {1: [], 2: [], 3: []}; 
+        let eLevels = {1: [], 2: []};
+        
+        students.forEach(s => {
+            let pLvl = getStudentLevel(cls, "PunjabiReading", s.PunjabiReading); if(pLvl > 0) pLevels[pLvl].push(s.name);
+            let mLvl = getStudentLevel(cls, "Math", s.Math); if(mLvl > 0) mLevels[mLvl].push(s.name);
+            let eLvl = getStudentLevel(cls, "English", s.English); if(eLvl > 0) eLevels[eLvl].push(s.name);
+        });
+
+        let thHtml = `<tr><th style="width:25%;">ਵਿਸ਼ਾ</th><th style="width:25%;">ਪੱਧਰ 1</th><th style="width:25%;">ਪੱਧਰ 2</th><th style="width:25%;">ਪੱਧਰ 3</th></tr>`;
+        let pHtml = `<tr><td style="font-weight:bold; background:#166534; color:white;">ਪੰਜਾਬੀ</td><td>${pLevels[1].join(', ') || '-'} <br><b style="color:var(--danger)">(${pLevels[1].length})</b></td><td>${pLevels[2].join(', ') || '-'} <br><b style="color:var(--danger)">(${pLevels[2].length})</b></td><td>${pLevels[3].join(', ') || '-'} <br><b style="color:var(--danger)">(${pLevels[3].length})</b></td></tr>`;
+        let mHtml = `<tr><td style="font-weight:bold; background:#1e3a8a; color:white;">ਗਣਿਤ</td><td>${mLevels[1].join(', ') || '-'} <br><b style="color:var(--danger)">(${mLevels[1].length})</b></td><td>${mLevels[2].join(', ') || '-'} <br><b style="color:var(--danger)">(${mLevels[2].length})</b></td><td>${mLevels[3].join(', ') || '-'} <br><b style="color:var(--danger)">(${mLevels[3].length})</b></td></tr>`;
+        let eHtml = `<tr><td style="font-weight:bold; background:#b45309; color:white;">ਅੰਗਰੇਜ਼ੀ</td><td>${eLevels[1].join(', ') || '-'} <br><b style="color:var(--danger)">(${eLevels[1].length})</b></td><td>${eLevels[2].join(', ') || '-'} <br><b style="color:var(--danger)">(${eLevels[2].length})</b></td><td style="background:var(--bg);">-</td></tr>`;
+        html += `<h4 style="background:var(--primary); color:white; padding:10px; border-radius:8px; margin-top:20px;">ਜਮਾਤ ${cls}</h4><table class="grouping-table">${thHtml}${pHtml}${mHtml}${eHtml}</table>`;
+    });
+    document.getElementById('groupingContent').innerHTML = html;
+}
+function hideGroupingReport() { document.getElementById('groupingReport').classList.add('hidden'); document.getElementById('classSelection').classList.remove('hidden'); }
+
+function showStarPerformers() {
+    document.getElementById('classSelection').classList.add('hidden'); document.getElementById('starPerformersSection').classList.remove('hidden');
+    let html = `<h4 style="text-align:center;">ਪੜਾਅ: ${getPhaseName(selectedPhase)}</h4><table><tr><th>ਜਮਾਤ</th><th>ਸਟਾਰ ਵਿਦਿਆਰਥੀਆਂ ਦੇ ਨਾਮ</th></tr>`;
+    let foundAny = false;
+    ['3', '4', '5'].forEach(cls => {
+        let students = allData[selectedPhase][cls] || []; let stars = [];
+        students.forEach(s => {
+            if (isTargetAchieved(cls, s, 'PunjabiReading') && isTargetAchieved(cls, s, 'Math') && isTargetAchieved(cls, s, 'English')) { stars.push(`⭐ ${s.name}`); foundAny = true; }
+        });
+        if (stars.length > 0) html += `<tr><td style="font-weight:bold; font-size:16px;">ਜਮਾਤ ${cls}</td><td style="text-align:left; line-height:1.8;">${stars.join('<br>')}</td></tr>`;
+    });
+    html += `</table>`;
+    if (!foundAny) html = `<div style="text-align:center; padding:20px; color:gray; font-size:16px;">ਹਾਲੇ ਤੱਕ ਕਿਸੇ ਵੀ ਵਿਦਿਆਰਥੀ ਨੇ ਸਾਰੇ ਵਿਸ਼ਿਆਂ ਵਿੱਚ ਟੀਚਾ ਪ੍ਰਾਪਤ ਨਹੀਂ ਕੀਤਾ ਹੈ। ਲਗਾਤਾਰ ਯਤਨ ਕਰਦੇ ਰਹੋ!</div>`;
+    document.getElementById('starPerformersContent').innerHTML = html;
+}
+function hideStarPerformers() { document.getElementById('starPerformersSection').classList.add('hidden'); document.getElementById('classSelection').classList.remove('hidden'); }
+
+// --- COMPARATIVE ANALYSIS ---
+function showComparativeReport() {
+    document.getElementById('classSelection').classList.add('hidden');
+    document.getElementById('comparativeSection').classList.remove('hidden');
+    document.getElementById('compClassSelect').value = "3";
+    renderComparative();
+}
+function hideComparative() { document.getElementById('comparativeSection').classList.add('hidden'); document.getElementById('classSelection').classList.remove('hidden'); }
+
+function renderComparative() {
+    let cls = document.getElementById('compClassSelect').value;
+    let sub = document.getElementById('compSubjectSelect').value;
+    let def = getSubjectsDef(cls)[sub];
+    
+    let allIds = new Set();
+    ['baseline','midline','endline'].forEach(p => {
+        (allData[p][cls] || []).forEach(s => allIds.add(s.id));
+    });
+
+    let html = `<table><tr><th>ID</th><th>ਨਾਮ</th>
+        <th style="background:#059669; color:white;">ਆਰੰਭਿਕ (Baseline)</th>
+        <th style="background:#2563eb; color:white;">ਮੱਧ ਵਰਤੀ (Midline)</th>
+        <th style="background:#e11d48; color:white;">ਅੰਤਿਮ (Endline)</th>
+        </tr>`;
+
+    Array.from(allIds).forEach(id => {
+        let b = (allData.baseline[cls]||[]).find(x=>x.id===id);
+        let m = (allData.midline[cls]||[]).find(x=>x.id===id);
+        let e = (allData.endline[cls]||[]).find(x=>x.id===id);
+        
+        let name = b ? b.name : (m ? m.name : (e ? e.name : "Unknown"));
+        let bLvl = (b && b[sub] !== null) ? def[b[sub]] : "-";
+        let mLvl = (m && m[sub] !== null) ? def[m[sub]] : "-";
+        let eLvl = (e && e[sub] !== null) ? def[e[sub]] : "-";
+        
+        html += `<tr><td>${id}</td><td style="font-weight:bold;">${name}</td><td>${bLvl}</td><td>${mLvl}</td><td>${eLvl}</td></tr>`;
+    });
+    html += `</table>`;
+    document.getElementById('comparativeContent').innerHTML = html;
+}
+
+// --- BI-MONTHLY REPORT CARD ---
+function showBiMonthlyMenu() {
+    document.getElementById('classSelection').classList.add('hidden');
+    document.getElementById('biMonthlySection').classList.remove('hidden');
+}
+function hideBiMonthly() { document.getElementById('biMonthlySection').classList.add('hidden'); document.getElementById('classSelection').classList.remove('hidden'); }
+
+function loadBmStudents() {
+    let cls = document.getElementById('bmClassSelect').value;
+    let sel = document.getElementById('bmStudentSelect');
+    sel.innerHTML = '<option value="">ਵਿਦਿਆਰਥੀ ਚੁਣੋ...</option>';
+    if(!cls) return;
+    
+    let allIds = new Set();
+    ['baseline','midline','endline'].forEach(p => { (allData[p][cls] || []).forEach(s => allIds.add({id: s.id, name: s.name})); });
+    
+    let uniqueStudents = [];
+    let map = new Map();
+    for (const item of allIds) { if(!map.has(item.id)){ map.set(item.id, true); uniqueStudents.push({id: item.id, name: item.name}); } }
+
+    uniqueStudents.forEach(s => {
+        sel.innerHTML += `<option value="${s.id}">${s.id} - ${s.name}</option>`;
+    });
+}
+
+function renderBiMonthlyCard() {
+    let cls = document.getElementById('bmClassSelect').value;
+    let id = document.getElementById('bmStudentSelect').value;
+    if(!cls || !id) return document.getElementById('biMonthlyCardContent').innerHTML = "";
+
+    let b = (allData.baseline[cls]||[]).find(x=>x.id===id) || {};
+    let m = (allData.midline[cls]||[]).find(x=>x.id===id) || {};
+    let e = (allData.endline[cls]||[]).find(x=>x.id===id) || {};
+    
+    let name = b.name || m.name || e.name || "";
+    let photo = b.photo || m.photo || e.photo || "https://via.placeholder.com/100";
+    let sig = localStorage.getItem('headSignature') || "https://via.placeholder.com/150x50?text=Signature";
+    
+    let tDays=0, pDays=0;
+    [b,m,e].forEach(obj => {
+        if(obj.attendance) {
+            Object.values(obj.attendance).forEach(val => {
+                tDays++; if(val==='P') pDays++;
+            });
+        }
+    });
+    let attPct = tDays === 0 ? "N/A" : Math.round((pDays/tDays)*100) + "%";
+
+    let def = getSubjectsDef(cls);
+    let getLvl = (obj, sub) => (obj[sub] !== null && obj[sub] !== undefined) ? def[sub][obj[sub]] : "-";
+
+    let html = `
+    <div style="text-align:center; margin-bottom:15px;" class="no-print">
+        <button class="pdf-btn" style="background:#be123c; width:100%; padding:15px; font-size:16px;" onclick="downloadReportCard('${name}')">📥 Download/Print Report Card (PDF)</button>
+    </div>
+
+    <div id="reportCardPrintArea" class="report-card-wrapper">
+        <svg class="rc-watermark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 L90 90 L10 90 Z" fill="var(--primary)" />
+        </svg>
+
+        <div class="rc-header">
+            <img src="logo.png" class="rc-logo" onerror="this.src='https://via.placeholder.com/100?text=Logo'">
+            <div class="rc-title">
+                <h2>ਮਿਸ਼ਨ ਸਮਰੱਥ 4.0</h2>
+                <h4>Bi-Monthly Progress Report Card (ਤੁਲਨਾਤਮਕ ਪ੍ਰਗਤੀ ਪੱਤਰ)</h4>
+            </div>
+        </div>
+
+        <div class="rc-student-info">
+            <img src="${photo}" class="rc-photo">
+            <div class="rc-details">
+                <p>👤 ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ: <span style="color:var(--primary);">${name}</span></p>
+                <p>🆔 ਸਟੂਡੈਂਟ ID: ${id}</p>
+                <p>🎓 ਜਮਾਤ: ${cls}</p>
+            </div>
+            <div style="text-align:center; background:white; padding:10px; border-radius:10px; border:2px solid #eab308; min-width:120px;">
+                <h3 style="margin:0; color:#eab308;">${attPct}</h3>
+                <small>ਕੁੱਲ ਹਾਜ਼ਰੀ</small>
+            </div>
+        </div>
+
+        <table style="width:100%; border-collapse:collapse; text-align:center;" class="rc-table">
+            <tr>
+                <th style="background:#475569;">ਵਿਸ਼ਾ (Subject)</th>
+                <th style="background:#059669;">ਆਰੰਭਿਕ ਜਾਂਚ<br><small>Baseline</small></th>
+                <th style="background:#2563eb;">ਮੱਧ ਵਰਤੀ ਜਾਂਚ<br><small>Midline</small></th>
+                <th style="background:#e11d48;">ਅੰਤਿਮ ਜਾਂਚ<br><small>Endline</small></th>
+            </tr>
+            <tr>
+                <td style="font-weight:bold; color:#166534;">ਪੰਜਾਬੀ (ਪੜ੍ਹਨਾ)</td>
+                <td>${getLvl(b, 'PunjabiReading')}</td><td>${getLvl(m, 'PunjabiReading')}</td><td>${getLvl(e, 'PunjabiReading')}</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold; color:#1e3a8a;">ਗਣਿਤ (Math)</td>
+                <td>${getLvl(b, 'Math')}</td><td>${getLvl(m, 'Math')}</td><td>${getLvl(e, 'Math')}</td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold; color:#b45309;">ਅੰਗਰੇਜ਼ੀ (English)</td>
+                <td>${getLvl(b, 'English')}</td><td>${getLvl(m, 'English')}</td><td>${getLvl(e, 'English')}</td>
+            </tr>
+        </table>
+
+       
+            <div class="rc-sign-box">
+                <img src="${sig}" class="rc-sign-img" onerror="this.style.display='none'">
+                <p style="border-top:1px solid black; padding-top:5px; margin:0;">ਮੁੱਖ ਅਧਿਆਪਕ</p>
+            </div>
+        </div>
+    </div>`;
+    
+    document.getElementById('biMonthlyCardContent').innerHTML = html;
+}
+
+function filterStudents() {
+    let filter = document.getElementById('searchInput').value.toUpperCase();
+    let rows = document.getElementById('studentTable').getElementsByTagName('tr');
+    for (let i = 1; i < rows.length; i++) {
+        let name = rows[i].getElementsByTagName('td')[3];
+        if (name) {
+            rows[i].style.display = name.innerText.toUpperCase().includes(filter) ? "" : "none";
+        }
+    }
+}
+
+function toggleTheme() {
+    document.body.classList.toggle('dark-mode');
+}
+
+const facts = ["ਸਿੱਖਿਆ ਸਭ ਤੋਂ ਸ਼ਕਤੀਸ਼ਾਲੀ ਹਥਿਆਰ ਹੈ।", "ਹਰ ਰੋਜ਼ ਕੁਝ ਨਵਾਂ ਸਿੱਖਓ।", "ਮਿਹਨਤ ਸਫਲਤਾ ਦੀ ਕੁੰਜੀ ਹੈ।", "ਸਿੱਖਿਆ ਮਨੁੱਖ ਦੇ ਜੀਵਨ ਨੂੰ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰਨ ਵਾਲਾ ਦੀਵਾ ਹੈ।",
+"ਸਿੱਖਿਆ ਮਨੁੱਖ ਨੂੰ ਸਹੀ ਤੇ ਗਲਤ ਵਿਚ ਅੰਤਰ ਸਮਝਣ ਦੀ ਸਮਰੱਥਾ ਦਿੰਦੀ ਹੈ।",
+"ਅਸਲੀ ਸਿੱਖਿਆ ਉਹ ਹੈ ਜੋ ਮਨੁੱਖ ਦੇ ਚਰਿੱਤਰ ਨੂੰ ਮਜ਼ਬੂਤ ਬਣਾਉਂਦੀ ਹੈ",
+"ਸਿੱਖਿਆ ਦੇ ਨਾਲ ਹੀ ਸਮਾਜ ਦੀ ਤਰੱਕੀ ਸੰਭਵ ਹੈ।",
+"ਪੜ੍ਹਿਆ-ਲਿਖਿਆ ਮਨੁੱਖ ਆਪਣੇ ਅਤੇ ਦੇਸ਼ ਦੇ ਭਵਿੱਖ ਨੂੰ ਸੁਧਾਰ ਸਕਦਾ ਹੈ।",
+"ਸਿੱਖਿਆ ਮਨੁੱਖ ਨੂੰ ਆਤਮ-ਵਿਸ਼ਵਾਸ ਅਤੇ ਸੋਚਣ ਦੀ ਤਾਕਤ ਦਿੰਦੀ ਹੈ।",
+"ਚੰਗੀ ਸਿੱਖਿਆ ਚੰਗੇ ਨਾਗਰਿਕ ਤਿਆਰ ਕਰਦੀ ਹੈ।",
+"ਸਿੱਖਿਆ ਮਨੁੱਖ ਨੂੰ ਅਗਿਆਨਤਾ ਦੇ ਹਨੇਰੇ ਤੋਂ ਬਾਹਰ ਕੱਢਦੀ ਹੈ।",
+"ਸਿੱਖਿਆ ਨਾਲ ਮਨੁੱਖ ਵਿਚ ਨੈਤਿਕ ਮੁੱਲ ਅਤੇ ਅਨੁਸ਼ਾਸਨ ਪੈਦਾ ਹੁੰਦੇ ਹਨ।",
+"ਸਿੱਖਿਆ ਜੀਵਨ ਭਰ ਚੱਲਣ ਵਾਲੀ ਪ੍ਰਕਿਰਿਆ ਹੈ।",
+"ਅਧਿਆਪਕ ਅਤੇ ਵਿਦਿਆਰਥੀ ਦੋਵੇਂ ਮਿਲ ਕੇ ਸਿੱਖਿਆ ਨੂੰ ਸਫਲ ਬਣਾਉਂਦੇ ਹਨ।",
+"ਸਿੱਖਿਆ ਮਨੁੱਖ ਨੂੰ ਨਵੀਆਂ ਸੋਚਾਂ ਅਤੇ ਖੋਜਾਂ ਵੱਲ ਪ੍ਰੇਰਿਤ ਕਰਦੀ ਹੈ।",
+"ਸਿੱਖਿਆ ਨਾਲ ਮਨੁੱਖ ਵਿਚ ਸਹਿਣਸ਼ੀਲਤਾ ਅਤੇ ਸਮਝ ਵਧਦੀ ਹੈ।",
+"ਸਿੱਖਿਆ ਮਨੁੱਖ ਨੂੰ ਖੁਦਮੁਖਤਿਆਰ ਬਣਾਉਂਦੀ ਹੈ।",
+"ਸਿੱਖਿਆ ਹੀ ਉਹ ਤਾਕਤ ਹੈ ਜੋ ਸਮਾਜ ਨੂੰ ਬਿਹਤਰ ਭਵਿੱਖ ਵੱਲ ਲੈ ਜਾਂਦੀ ਹੈ।"];
+
+setInterval(() => {
+    document.getElementById('factText').innerText = facts[Math.floor(Math.random() * facts.length)];
+}, 5000);
+
+</script>
+</body>
+</html>
